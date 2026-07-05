@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Falynjof Energy Solutions — Powering Tomorrow, One Roof at a Time.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --blue:#9FCFFF;
+    --green:#8EDC8A;
+    --yellow:#FFD54A;
+    --bg:#F8FCFF;
+    --navy:#0F172A;
+    --navy-soft:#425466;
+    --white:#ffffff;
+    --radius:18px;
+    --shadow:0 20px 50px -20px rgba(15,23,42,0.18);
+    --spectrum: linear-gradient(90deg, var(--blue), var(--green), var(--yellow));
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Inter', sans-serif;
+    color:var(--navy);
+    background:var(--bg);
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,.serif{font-family:'Merriweather', serif;}
+  img{max-width:100%; display:block;}
+  a{text-decoration:none; color:inherit;}
+  .container{max-width:1220px; margin:0 auto; padding:0 32px;}
+  section{padding:120px 0;}
+  @media(max-width:768px){ section{padding:72px 0;} .container{padding:0 22px;} }
+
+  .spectrum-bar{height:4px; width:64px; border-radius:4px; background:var(--spectrum); margin-bottom:22px;}
+  .eyebrow{font-size:13px; font-weight:600; letter-spacing:.14em; text-transform:uppercase; color:var(--navy-soft);}
+  .section-head{max-width:640px; margin-bottom:64px;}
+  .section-head h2{font-size:clamp(28px,3.6vw,42px); font-weight:700; line-height:1.2; margin-top:10px;}
+  .section-head p{margin-top:16px; color:var(--navy-soft); font-size:17px;}
+  .center{text-align:center; margin-left:auto; margin-right:auto;}
+
+  /* reveal */
+  .reveal{opacity:0; transform:translateY(28px); transition:opacity .9s ease, transform .9s ease;}
+  .reveal.in{opacity:1; transform:translateY(0);}
+  @media (prefers-reduced-motion: reduce){ .reveal{opacity:1; transform:none; transition:none;} }
+
+  /* NAV */
+  header{
+    position:fixed; top:0; left:0; right:0; z-index:100;
+    padding:22px 0; transition:.35s ease;
+    background:rgba(248,252,255,0.88);
+    backdrop-filter:blur(18px) saturate(160%);
+    -webkit-backdrop-filter:blur(18px) saturate(160%);
+    border-bottom:1px solid rgba(15,23,42,0.07);
+    box-shadow:0 8px 30px -18px rgba(15,23,42,0.25);
+  }
+  header.scrolled{
+    background:rgba(248,252,255,0.95); backdrop-filter:blur(20px) saturate(160%);
+    -webkit-backdrop-filter:blur(20px) saturate(160%);
+    box-shadow:0 10px 34px -16px rgba(15,23,42,0.22);
+    border-bottom-color:rgba(15,23,42,0.09);
+    padding:14px 0;
+  }
+  nav{display:flex; align-items:center; justify-content:space-between; max-width:1220px; margin:0 auto; padding:0 32px;}
+  .logo{font-family:'Merriweather',serif; font-weight:700; font-size:21px; display:flex; align-items:center; gap:9px;}
+  .logo-mark{width:14px; height:14px; border-radius:50%; background:var(--spectrum);}
+  .nav-links{display:flex; gap:38px; font-size:14.5px; font-weight:500;}
+  .nav-links a{position:relative; padding:4px 0;}
+  .nav-links a::after{content:'';position:absolute; left:0; bottom:0; width:0; height:2px; background:var(--green); transition:.3s;}
+  .nav-links a:hover::after{width:100%;}
+  .nav-cta{background:var(--navy); color:#fff; padding:11px 22px; border-radius:30px; font-size:14px; font-weight:600;}
+  .burger{display:none; flex-direction:column; gap:5px; cursor:pointer;}
+  .burger span{width:24px; height:2px; background:var(--navy);}
+  @media(max-width:900px){
+    .nav-links, .nav-cta.desktop{display:none;}
+    .burger{display:flex;}
+  }
+
+  /* BUTTONS */
+  .btn{
+    display:inline-flex; align-items:center; justify-content:center; gap:8px;
+    padding:16px 30px; border-radius:14px; font-weight:600; font-size:15px;
+    border:none; cursor:pointer; position:relative; overflow:hidden;
+    transition:transform .25s ease, box-shadow .25s ease;
+  }
+  .btn-primary{background:linear-gradient(120deg, var(--blue), var(--green)); color:#fff; box-shadow:0 14px 30px -12px rgba(94,196,140,.55);}
+  .btn-primary:hover{transform:translateY(-3px); box-shadow:0 20px 36px -12px rgba(94,196,140,.65);}
+  .btn-secondary{background:#fff; color:var(--navy); border:1.5px solid rgba(15,23,42,0.14);}
+  .btn-secondary:hover{transform:translateY(-3px); border-color:var(--navy);}
+  .ripple{position:absolute; border-radius:50%; background:rgba(255,255,255,.55); transform:scale(0); animation:ripple .6s linear; pointer-events:none;}
+  @keyframes ripple{ to{ transform:scale(4); opacity:0; } }
+
+  /* HERO */
+  .hero{
+    position:relative; height:100vh; min-height:680px; display:flex; align-items:center;
+    overflow:hidden;
+  }
+  .hero-bg{
+    position:absolute; inset:0; z-index:0;
+    background-image:linear-gradient(180deg, rgba(15,23,42,0.05) 0%, rgba(15,23,42,0.55) 92%), url('https://images.unsplash.com/photo-1509391366360-2e959784a276?q=80&w=1740&auto=format&fit=crop');
+    background-size:cover; background-position:center;
+    animation:slowzoom 22s ease-in-out infinite alternate;
+  }
+  @keyframes slowzoom{ from{transform:scale(1);} to{transform:scale(1.08);} }
+  .hero-content{
+    position:relative; z-index:2; color:#fff;
+    padding-top:150px; padding-bottom:60px;
+    width:92%; max-width:1000px; margin:0 auto;
+    text-align:center;
+  }
+  .hero-content .eyebrow{color:rgba(255,255,255,.85);}
+  .hero h1{
+    font-size:clamp(38px, 6vw, 68px); font-weight:900; line-height:1.08; margin:16px 0 22px;
+    text-shadow:0 6px 30px rgba(0,0,0,.25);
+    opacity:0; animation:fadeUp 1s .2s ease forwards;
+  }
+  .hero-sub{font-size:18px; max-width:560px; margin:0 auto 36px; color:rgba(255,255,255,.92); opacity:0; animation:fadeUp 1s .5s ease forwards;}
+  .hero-ctas{display:flex; gap:16px; flex-wrap:wrap; justify-content:center; opacity:0; animation:fadeUp 1s .8s ease forwards;}
+  @keyframes fadeUp{ from{opacity:0; transform:translateY(24px);} to{opacity:1; transform:translateY(0);} }
+  .hero-scroll{position:absolute; bottom:28px; left:50%; transform:translateX(-50%); z-index:2; color:#fff; font-size:12px; letter-spacing:.15em; text-transform:uppercase; display:flex; flex-direction:column; align-items:center; gap:8px; opacity:.85;}
+  .hero-scroll .line{width:1px; height:34px; background:#fff; animation:scrolldown 1.8s infinite;}
+  @keyframes scrolldown{ 0%{opacity:0; transform:scaleY(0); transform-origin:top;} 40%{opacity:1; transform:scaleY(1); transform-origin:top;} 60%{opacity:1; transform:scaleY(1); transform-origin:bottom;} 100%{opacity:0; transform:scaleY(0); transform-origin:bottom;} }
+
+  /* ABOUT */
+  .about-grid{display:grid; grid-template-columns:1fr 1fr; gap:70px; align-items:center;}
+  @media(max-width:860px){ .about-grid{grid-template-columns:1fr; gap:38px;} }
+  .about-img{border-radius:var(--radius); overflow:hidden; box-shadow:var(--shadow);}
+  .about-img img{transition:transform .6s ease;}
+  .about-img:hover img{transform:scale(1.05);}
+  .about-text p{color:var(--navy-soft); margin-bottom:16px; font-size:16.5px;}
+  .stat-row{display:flex; gap:40px; margin-top:32px;}
+  .stat-row div span{display:block; font-family:'Merriweather',serif; font-size:30px; font-weight:700;}
+  .stat-row div small{color:var(--navy-soft); font-size:13px;}
+
+  /* WHY CHOOSE */
+  .why-wrap{background:var(--navy); color:#fff; position:relative; overflow:hidden;}
+  .why-wrap::before{content:''; position:absolute; top:-120px; right:-120px; width:340px; height:340px; border-radius:50%; background:radial-gradient(circle, rgba(255,213,74,.18), transparent 70%);}
+  .why-grid{display:grid; grid-template-columns:1.1fr .9fr; gap:60px; align-items:center;}
+  @media(max-width:860px){ .why-grid{grid-template-columns:1fr;} }
+  .why-list{display:flex; flex-direction:column; gap:26px; margin-top:10px;}
+  .why-item{display:flex; gap:18px;}
+  .why-item .num{font-family:'Merriweather',serif; font-weight:700; font-size:15px; color:var(--yellow); min-width:34px;}
+  .why-item h4{font-size:17.5px; margin-bottom:6px;}
+  .why-item p{color:rgba(255,255,255,.68); font-size:15px;}
+  .why-img{border-radius:var(--radius); overflow:hidden; box-shadow:0 30px 60px -20px rgba(0,0,0,.5);}
+
+  /* SERVICES */
+  .card-grid-3{display:grid; grid-template-columns:repeat(3,1fr); gap:30px;}
+  @media(max-width:900px){ .card-grid-3{grid-template-columns:1fr;} }
+  .service-card{background:#fff; border-radius:var(--radius); overflow:hidden; box-shadow:var(--shadow); transition:transform .4s ease, box-shadow .4s ease;}
+  .service-card:hover{transform:translateY(-8px); box-shadow:0 30px 60px -18px rgba(15,23,42,.25);}
+  .service-card .img-wrap{height:220px; overflow:hidden;}
+  .service-card .img-wrap img{width:100%; height:100%; object-fit:cover; transition:transform .5s ease;}
+  .service-card:hover .img-wrap img{transform:scale(1.08);}
+  .service-card .body{padding:26px 26px 30px;}
+  .service-card h3{font-size:19px; margin-bottom:8px;}
+  .service-card p{color:var(--navy-soft); font-size:14.5px;}
+
+  /* PRODUCTS */
+  .products-wrap{background:#fff;}
+  .card-grid-5{display:grid; grid-template-columns:repeat(3,1fr); gap:30px;}
+  @media(max-width:900px){ .card-grid-5{grid-template-columns:1fr;} }
+  .product-card{background:var(--bg); border-radius:var(--radius); overflow:hidden; box-shadow:var(--shadow); transition:transform .4s ease, box-shadow .4s ease; text-align:left;}
+  .product-card:hover{transform:translateY(-8px); box-shadow:0 30px 60px -18px rgba(15,23,42,.25);}
+  .product-card .img-wrap{background:#fff; border-radius:0; padding:0; margin-bottom:0; height:220px; display:flex; align-items:center; justify-content:center; overflow:hidden;}
+  .product-card .img-wrap img{width:100%; height:100%; max-height:none; object-fit:cover; transition:transform .5s ease;}
+  .product-card:hover .img-wrap img{transform:scale(1.08);}
+  .product-card .body{padding:26px 26px 30px;}
+  .product-card h4{font-size:19px; margin-bottom:8px; font-family:'Merriweather', serif; font-weight:700;}
+  .product-card span{font-size:14.5px; color:var(--navy-soft);}
+
+  /* PROCESS */
+  .process-strip{display:grid; grid-template-columns:repeat(5,1fr); gap:22px;}
+  @media(max-width:1000px){ .process-strip{grid-template-columns:repeat(2,1fr);} }
+  @media(max-width:560px){ .process-strip{grid-template-columns:1fr;} }
+  .process-step{position:relative;}
+  .process-step .img-wrap{border-radius:14px; overflow:hidden; height:150px; margin-bottom:16px; box-shadow:var(--shadow);}
+  .process-step .img-wrap img{width:100%; height:100%; object-fit:cover;}
+  .process-step .tag{font-family:'Merriweather',serif; font-weight:700; color:var(--green); font-size:13px; margin-bottom:6px;}
+  .process-step h4{font-size:15.5px;}
+
+  /* PROJECTS */
+  .projects-wrap{background:var(--navy); color:#fff;}
+  .projects-grid{display:grid; grid-template-columns:2fr 1fr; grid-template-rows:1fr 1fr; gap:20px; height:560px;}
+  @media(max-width:860px){ .projects-grid{grid-template-columns:1fr; grid-template-rows:auto; height:auto;} }
+  .proj-card{position:relative; border-radius:var(--radius); overflow:hidden;}
+  .proj-card:first-child{grid-row:1/3;}
+  .proj-card img{width:100%; height:100%; object-fit:cover; transition:transform .6s ease;}
+  .proj-card:hover img{transform:scale(1.06);}
+  .proj-card .overlay{position:absolute; inset:0; background:linear-gradient(0deg, rgba(0,0,0,.65), transparent 55%); display:flex; align-items:flex-end; padding:22px;}
+  .proj-card .overlay span{font-weight:600; font-size:15px;}
+
+  /* TESTIMONIALS */
+  .testi-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:28px;}
+  @media(max-width:900px){ .testi-grid{grid-template-columns:1fr;} }
+  .testi-card{background:#fff; border-radius:var(--radius); padding:30px; box-shadow:var(--shadow);}
+  .testi-stars{color:var(--yellow); font-size:15px; margin-bottom:14px; letter-spacing:2px;}
+  .testi-card p{color:var(--navy-soft); font-size:15px; margin-bottom:22px;}
+  .testi-person{display:flex; align-items:center; gap:14px;}
+  .testi-person img{width:48px; height:48px; border-radius:50%; object-fit:cover;}
+  .testi-person strong{display:block; font-size:14.5px;}
+  .testi-person small{color:var(--navy-soft); font-size:12.5px;}
+
+  /* STATS */
+  .stats-wrap{background:linear-gradient(120deg, var(--blue), var(--green)); color:#0f172a;}
+  .stats-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:30px; text-align:center;}
+  @media(max-width:700px){ .stats-grid{grid-template-columns:repeat(2,1fr);} }
+  .stat-num{font-family:'Merriweather',serif; font-size:44px; font-weight:900;}
+  .stat-label{font-size:14px; margin-top:6px; font-weight:600;}
+
+  /* FAQ */
+  .faq-item{border-bottom:1px solid rgba(15,23,42,.1); padding:24px 0;}
+  .faq-q{display:flex; justify-content:space-between; align-items:center; cursor:pointer; font-weight:600; font-size:16.5px;}
+  .faq-q .plus{font-size:22px; transition:.3s; font-weight:300;}
+  .faq-item.open .plus{transform:rotate(45deg);}
+  .faq-a{max-height:0; overflow:hidden; transition:max-height .4s ease;}
+  .faq-a p{color:var(--navy-soft); padding-top:14px; font-size:15px; max-width:640px;}
+
+  /* CONTACT */
+  .contact-wrap{background:#fff;}
+  .contact-grid{display:grid; grid-template-columns:1fr 1fr; gap:60px;}
+  @media(max-width:900px){ .contact-grid{grid-template-columns:1fr;} }
+  .contact-img{border-radius:var(--radius); overflow:hidden; box-shadow:var(--shadow); height:100%;}
+  .contact-img img{width:100%; height:100%; object-fit:cover;}
+  .form-row{display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-bottom:16px;}
+  @media(max-width:500px){ .form-row{grid-template-columns:1fr;} }
+  input, textarea{
+    width:100%; padding:14px 16px; border-radius:12px; border:1.5px solid rgba(15,23,42,.12);
+    font-family:'Inter'; font-size:14.5px; background:var(--bg); transition:.25s;
+  }
+  input:focus, textarea:focus{outline:none; border-color:var(--green); background:#fff;}
+  textarea{margin-bottom:20px; min-height:120px; resize:vertical;}
+
+  /* NEWSLETTER */
+  .newsletter{
+    background:var(--navy); color:#fff; border-radius:28px; padding:64px 50px; margin:0 auto;
+    display:flex; align-items:center; justify-content:space-between; gap:40px; flex-wrap:wrap;
+    position:relative; overflow:hidden;
+  }
+  .newsletter::after{content:''; position:absolute; bottom:-100px; left:-60px; width:280px; height:280px; border-radius:50%; background:radial-gradient(circle, rgba(142,220,138,.22), transparent 70%);}
+  .newsletter h3{font-size:26px; max-width:380px; position:relative;}
+  .newsletter-form{display:flex; gap:12px; position:relative; flex:1; min-width:280px; max-width:440px;}
+  .newsletter-form input{background:rgba(255,255,255,.08); border:1.5px solid rgba(255,255,255,.18); color:#fff;}
+  .newsletter-form input::placeholder{color:rgba(255,255,255,.55);}
+  .newsletter-form button{white-space:nowrap;}
+
+  /* FOOTER */
+  footer{background:var(--navy); color:rgba(255,255,255,.75); padding:90px 0 30px;}
+  .footer-grid{display:grid; grid-template-columns:1.4fr 1fr 1fr 1fr; gap:40px; padding-bottom:56px; border-bottom:1px solid rgba(255,255,255,.1);}
+  @media(max-width:800px){ .footer-grid{grid-template-columns:1fr 1fr;} }
+  .footer-grid h5{color:#fff; font-size:14.5px; margin-bottom:18px; font-weight:600;}
+  .footer-grid ul{list-style:none;}
+  .footer-grid li{margin-bottom:11px; font-size:14px;}
+  .footer-grid li a:hover{color:var(--green);}
+  .footer-logo{font-family:'Merriweather',serif; font-weight:700; color:#fff; font-size:20px; margin-bottom:14px; display:flex; gap:9px; align-items:center;}
+  .footer-bottom{display:flex; justify-content:space-between; padding-top:28px; font-size:13px; flex-wrap:wrap; gap:10px;}
+
+  /* counters helper */
+  .counted{display:inline;}
+</style>
+</head>
+<body>
+
+<header id="siteHeader">
+  <nav>
+    <div class="logo"><span class="logo-mark"></span>Falynjof</div>
+    <div class="nav-links">
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#products">Products</a>
+      <a href="#projects">Projects</a>
+      <a href="#testimonials">Testimonials</a>
+      <a href="#faq">FAQ</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <a href="#contact" class="nav-cta desktop">Get a Free Quote</a>
+    <div class="burger" onclick="document.getElementById('mobileMenu').classList.toggle('show')">
+      <span></span><span></span><span></span>
+    </div>
+  </nav>
+  <div id="mobileMenu" style="display:none; flex-direction:column; gap:18px; background:#fff; padding:26px 32px; margin-top:14px;">
+    <a href="#about">About</a><a href="#services">Services</a><a href="#products">Products</a>
+    <a href="#projects">Projects</a><a href="#testimonials">Testimonials</a><a href="#faq">FAQ</a><a href="#contact">Contact</a>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="container hero-content">
+    <div class="eyebrow">Falynjof Energy Solutions</div>
+    <h1>Powering Tomorrow,<br>One Roof at a Time.</h1>
+    <p class="hero-sub">Cut your electricity costs and switch to clean, reliable solar power — engineered, installed, and supported by experts who treat your roof like their own.</p>
+    <div class="hero-ctas">
+      <button class="btn btn-primary" onclick="rippleClick(event); document.querySelector('#contact').scrollIntoView({behavior:'smooth'})">Get a Free Solar Quote</button>
+      <button class="btn btn-secondary" onclick="rippleClick(event); document.querySelector('#services').scrollIntoView({behavior:'smooth'})">Explore Our Solutions</button>
+    </div>
+  </div>
+  <div class="hero-scroll"><span>Scroll</span><span class="line"></span></div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container about-grid">
+    <div class="about-img reveal">
+      <img src="https://images.unsplash.com/photo-1551135049-8a33b5883817?q=80&w=1200&auto=format&fit=crop" alt="Falynjof engineers reviewing a solar installation plan">
+    </div>
+    <div class="about-text reveal">
+      <div class="eyebrow">About Falynjof</div>
+      <div class="spectrum-bar"></div>
+      <h2 style="font-size:clamp(26px,3.2vw,36px); font-weight:700; margin-bottom:18px;">Engineering trust into every installation</h2>
+      <p>For over a decade, Falynjof Energy Solutions has designed and installed solar systems for homes and businesses that expect more — more precision, more transparency, and more savings.</p>
+      <p>Our licensed engineers handle every stage in-house, from the first roof assessment to the final system handover, so nothing is left to chance and nothing is outsourced to strangers.</p>
+      <div class="stat-row">
+        <div><span>12+</span><small>Years in Solar</small></div>
+        <div><span>4,800+</span><small>Systems Installed</small></div>
+        <div><span>98%</span><small>Client Satisfaction</small></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY CHOOSE US -->
+<section class="why-wrap">
+  <div class="container why-grid">
+    <div class="reveal">
+      <div class="eyebrow" style="color:var(--yellow);">Why Choose Us</div>
+      <div class="spectrum-bar"></div>
+      <h2 style="font-size:clamp(26px,3.2vw,36px); font-weight:700; margin-bottom:8px;">Solar, done properly the first time</h2>
+      <div class="why-list">
+        <div class="why-item"><div class="num">01</div><div><h4>Certified Engineering Team</h4><p>Every system is designed by licensed electrical engineers, not a sales script.</p></div></div>
+        <div class="why-item"><div class="num">02</div><div><h4>Premium Components Only</h4><p>Tier-1 panels, inverters, and batteries backed by 25-year manufacturer warranties.</p></div></div>
+        <div class="why-item"><div class="num">03</div><div><h4>Transparent, Fixed Pricing</h4><p>One clear quote, no hidden fees, no surprise change orders on install day.</p></div></div>
+        <div class="why-item"><div class="num">04</div><div><h4>Lifetime Monitoring & Support</h4><p>Real-time performance monitoring with a support team that actually answers.</p></div></div>
+      </div>
+    </div>
+    <div class="why-img reveal">
+      <img src="https://images.unsplash.com/photo-1660330589257-813305a4a383?q=80&w=1000&auto=format&fit=crop" alt="Technician installing solar panels on a residential roof">
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow">Our Solar Services</div>
+      <h2>Solutions built around how you use energy</h2>
+      <p>Whether you're powering a family home or a commercial facility, we design systems around your actual consumption — not a generic template.</p>
+    </div>
+    <div class="card-grid-3">
+      <div class="service-card reveal">
+        <div class="img-wrap"><img src="https://images.unsplash.com/photo-1658298775754-5839ffd434cc?q=80&w=900&auto=format&fit=crop" alt="Residential solar system on a family home"></div>
+        <div class="body"><h3>Residential Solar</h3><p>Custom-designed rooftop systems that lower your bill from month one, with financing options to match.</p></div>
+      </div>
+      <div class="service-card reveal">
+        <div class="img-wrap"><img src="https://images.unsplash.com/photo-1655300283247-6b1924b1d152?q=80&w=900&auto=format&fit=crop" alt="Commercial solar installation on a business rooftop"></div>
+        <div class="body"><h3>Commercial Solar</h3><p>Large-scale installations engineered for uptime, tax incentives, and long-term operating savings.</p></div>
+      </div>
+      <div class="service-card reveal">
+        <div class="img-wrap"><img src="https://images.unsplash.com/photo-1765020553734-2c050ddb9494?q=80&w=900&auto=format&fit=crop" alt="Solar consultant meeting with a client"></div>
+        <div class="body"><h3>Consultation & Design</h3><p>A free, no-pressure site assessment and energy audit before you commit to anything.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section id="products" class="products-wrap">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow">Featured Products</div>
+      <h2>Hardware we'd install in our own homes</h2>
+      <p>We only carry equipment we've tested and stand behind — every component here ships with a manufacturer warranty.</p>
+    </div>
+    <div class="card-grid-5">
+      <div class="product-card reveal"><div class="img-wrap"><img src="https://images.unsplash.com/photo-1521618755572-156ae0cdd74d?q=80&w=700&auto=format&fit=crop" alt="Solar panel"></div><div class="body"><h4>Solar Panels</h4><span>Tier-1 monocrystalline</span></div></div>
+      <div class="product-card reveal"><div class="img-wrap"><img src="https://images.unsplash.com/photo-1668097613572-40b7c11c8727?q=80&w=700&auto=format&fit=crop" alt="Hybrid inverter"></div><div class="body"><h4>Hybrid Inverters</h4><span>High-efficiency conversion</span></div></div>
+      <div class="product-card reveal"><div class="img-wrap"><img src="https://images.unsplash.com/photo-1626077641207-54883482bb0a?q=80&w=700&auto=format&fit=crop" alt="Lithium battery storage"></div><div class="body"><h4>Lithium Batteries</h4><span>Whole-home backup</span></div></div>
+      <div class="product-card reveal"><div class="img-wrap"><img src="https://images.unsplash.com/photo-1626793369994-a904d2462888?q=80&w=700&auto=format&fit=crop" alt="Charge controller"></div><div class="body"><h4>Charge Controllers</h4><span>MPPT precision charging</span></div></div>
+      <div class="product-card reveal"><div class="img-wrap"><img src="https://images.unsplash.com/photo-1595437193398-f24279553f4f?q=80&w=700&auto=format&fit=crop" alt="Roof mounting system"></div><div class="body"><h4>Mounting Systems</h4><span>Wind & weather rated</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow">Our Installation Process</div>
+      <h2>From roof inspection to switch-on</h2>
+      <p>A clear, five-step process so you always know what's happening on your property and when.</p>
+    </div>
+    <div class="process-strip">
+      <div class="process-step reveal"><div class="img-wrap"><img src="https://images.unsplash.com/photo-1648135327756-b606e2eb8caa?q=80&w=500&auto=format&fit=crop" alt="Roof inspection"></div><div class="tag">Step 01</div><h4>Roof Inspection</h4></div>
+      <div class="process-step reveal"><div class="img-wrap"><img src="https://images.unsplash.com/photo-1559302504-64aae6ca6b6d?q=80&w=500&auto=format&fit=crop" alt="Solar panel installation"></div><div class="tag">Step 02</div><h4>Panel Installation</h4></div>
+      <div class="process-step reveal"><div class="img-wrap"><img src="https://images.unsplash.com/photo-1724041875334-0a6397111c7e?q=80&w=500&auto=format&fit=crop" alt="Electrical wiring"></div><div class="tag">Step 03</div><h4>Electrical Wiring</h4></div>
+      <div class="process-step reveal"><div class="img-wrap"><img src="https://images.unsplash.com/photo-1629726797843-618688139f5a?q=80&w=500&auto=format&fit=crop" alt="System testing"></div><div class="tag">Step 04</div><h4>System Testing</h4></div>
+      <div class="process-step reveal"><div class="img-wrap"><img src="https://images.unsplash.com/photo-1508514177221-188b1cf16e9d?q=80&w=500&auto=format&fit=crop" alt="Completed installation"></div><div class="tag">Step 05</div><h4>Complete & Live</h4></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects" class="projects-wrap">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow" style="color:var(--yellow);">Recent Projects</div>
+      <h2>Real roofs, real results</h2>
+    </div>
+    <div class="projects-grid">
+      <div class="proj-card reveal"><img src="https://images.unsplash.com/flagged/photo-1566838616631-f2618f74a6a2?q=80&w=1200&auto=format&fit=crop" alt="Completed residential solar project"><div class="overlay"><span>Maple Ridge Residence — 8.4kW</span></div></div>
+      <div class="proj-card reveal"><img src="https://images.unsplash.com/photo-1672217503249-37634d2fe388?q=80&w=800&auto=format&fit=crop" alt="Commercial building with solar installation"><div class="overlay"><span>Harborview Offices — 60kW</span></div></div>
+      <div class="proj-card reveal"><img src="https://images.unsplash.com/photo-1626251376234-8bc112f0bcd5?q=80&w=800&auto=format&fit=crop" alt="Aerial drone photography of solar farm"><div class="overlay"><span>Aerial View — Cedar Solar Farm</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="container">
+    <div class="section-head center reveal">
+      <div class="eyebrow" style="margin:0 auto;">Customer Testimonials</div>
+      <h2>What homeowners are saying</h2>
+    </div>
+    <div class="testi-grid">
+      <div class="testi-card reveal">
+        <div class="testi-stars">★★★★★</div>
+        <p>"Our power bill dropped by more than half in the first month. The crew was punctual, clean, and explained every step."</p>
+        <div class="testi-person">
+          <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="Danielle Osei">
+          <div><strong>Danielle Osei</strong><small>Lekki, Lagos</small></div>
+        </div>
+      </div>
+      <div class="testi-card reveal">
+        <div class="testi-stars">★★★★★</div>
+        <p>"We compared four quotes and Falynjof was the only one that was upfront about timelines. Installation finished a day early."</p>
+        <div class="testi-person">
+          <img src="https://randomuser.me/api/portraits/men/44.jpg" alt="Tunde Balogun">
+          <div><strong>Tunde Balogun</strong><small>Ikoyi, Lagos</small></div>
+        </div>
+      </div>
+      <div class="testi-card reveal">
+        <div class="testi-stars">★★★★★</div>
+        <p>"As a small business owner, the commercial system paid for itself faster than projected. Monitoring app is genuinely useful."</p>
+        <div class="testi-person">
+          <img src="https://randomuser.me/api/portraits/women/32.jpg" alt="Amara Chukwu">
+          <div><strong>Amara Chukwu</strong><small>Victoria Island, Lagos</small></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="stats-wrap">
+  <div class="container stats-grid">
+    <div class="reveal"><div class="stat-num" data-target="4800">0</div><div class="stat-label">Systems Installed</div></div>
+    <div class="reveal"><div class="stat-num" data-target="12">0</div><div class="stat-label">Years of Experience</div></div>
+    <div class="reveal"><div class="stat-num" data-target="98">0</div><div class="stat-label">% Client Satisfaction</div></div>
+    <div class="reveal"><div class="stat-num" data-target="60">0</div><div class="stat-label">MW Capacity Delivered</div></div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="container" style="max-width:820px;">
+    <div class="section-head reveal">
+      <div class="eyebrow">Frequently Asked Questions</div>
+      <h2>Everything you're probably wondering</h2>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item reveal">
+        <div class="faq-q" onclick="toggleFaq(this)"><span>How long does a typical installation take?</span><span class="plus">+</span></div>
+        <div class="faq-a"><p>Most residential systems are fully installed within one to two days, with commercial projects scheduled around your operating hours.</p></div>
+      </div>
+      <div class="faq-item reveal">
+        <div class="faq-q" onclick="toggleFaq(this)"><span>Will solar actually lower my electricity bill?</span><span class="plus">+</span></div>
+        <div class="faq-a"><p>Yes — our systems are sized to your actual usage, and most clients see a noticeable reduction starting from their very first bill.</p></div>
+      </div>
+      <div class="faq-item reveal">
+        <div class="faq-q" onclick="toggleFaq(this)"><span>What warranty comes with the equipment?</span><span class="plus">+</span></div>
+        <div class="faq-a"><p>Panels and inverters carry manufacturer warranties of up to 25 years, and our own workmanship is guaranteed for 10 years.</p></div>
+      </div>
+      <div class="faq-item reveal">
+        <div class="faq-q" onclick="toggleFaq(this)"><span>Do you offer financing options?</span><span class="plus">+</span></div>
+        <div class="faq-a"><p>Yes, we offer flexible payment plans so you can start saving on energy costs without a large upfront investment.</p></div>
+      </div>
+      <div class="faq-item reveal">
+        <div class="faq-q" onclick="toggleFaq(this)"><span>What happens if a panel needs servicing later?</span><span class="plus">+</span></div>
+        <div class="faq-a"><p>Every system includes remote monitoring, so our team is often aware of an issue before you are — service visits are scheduled promptly.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="contact-wrap">
+  <div class="container contact-grid">
+    <div class="contact-img reveal">
+      <img src="https://images.unsplash.com/photo-1551836022-d5d88e9218df?q=80&w=1000&auto=format&fit=crop" alt="Solar consultant speaking with a client in the office">
+    </div>
+    <div class="reveal">
+      <div class="eyebrow">Contact Us</div>
+      <div class="spectrum-bar"></div>
+      <h2 style="font-size:clamp(26px,3.2vw,34px); font-weight:700; margin-bottom:10px;">Get your free solar quote</h2>
+      <p style="color:var(--navy-soft); margin-bottom:30px;">Tell us a little about your property and one of our engineers will follow up within one business day.</p>
+      <form onsubmit="event.preventDefault(); this.reset(); alert('Thanks — a Falynjof engineer will be in touch shortly.');">
+        <div class="form-row">
+          <input type="text" placeholder="Full name" required>
+          <input type="tel" placeholder="Phone number" required>
+        </div>
+        <div class="form-row">
+          <input type="email" placeholder="Email address" required>
+          <input type="text" placeholder="City / Area" required>
+        </div>
+        <textarea placeholder="Tell us about your property and energy goals"></textarea>
+        <button class="btn btn-primary" type="submit" onclick="rippleClick(event)">Get a Free Solar Quote</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section style="padding-top:0;">
+  <div class="container">
+    <div class="newsletter reveal">
+      <h3>Get solar savings tips and product updates in your inbox — no spam, ever.</h3>
+      <form class="newsletter-form" onsubmit="event.preventDefault(); this.reset(); alert('You are subscribed.');">
+        <input type="email" placeholder="Your email address" required>
+        <button class="btn btn-primary" type="submit" onclick="rippleClick(event)">Subscribe</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo"><span class="logo-mark"></span>Falynjof</div>
+        <p style="font-size:14px; max-width:280px; color:rgba(255,255,255,.6);">Premium residential and commercial solar installations engineered for the long run.</p>
+      </div>
+      <div>
+        <h5>Company</h5>
+        <ul><li><a href="#about">About Us</a></li><li><a href="#projects">Projects</a></li><li><a href="#testimonials">Testimonials</a></li><li><a href="#faq">FAQ</a></li></ul>
+      </div>
+      <div>
+        <h5>Services</h5>
+        <ul><li><a href="#services">Residential Solar</a></li><li><a href="#services">Commercial Solar</a></li><li><a href="#services">Consultation</a></li><li><a href="#products">Products</a></li></ul>
+      </div>
+      <div>
+        <h5>Contact</h5>
+        <ul><li>hello@falynjof.com</li><li>+234 800 000 0000</li><li>Victoria Island, Lagos</li></ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Falynjof Energy Solutions. All rights reserved.</span>
+      <span>Privacy Policy · Terms of Service</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // header scroll state
+  const header = document.getElementById('siteHeader');
+  window.addEventListener('scroll', ()=>{
+    header.classList.toggle('scrolled', window.scrollY > 40);
+  });
+
+  // reveal on scroll
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, {threshold:0.15});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+  // animated counters
+  const counters = document.querySelectorAll('.stat-num');
+  const cio = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        const el = e.target;
+        const target = +el.dataset.target;
+        let cur = 0;
+        const step = Math.max(1, Math.ceil(target/60));
+        const t = setInterval(()=>{
+          cur += step;
+          if(cur >= target){ cur = target; clearInterval(t); }
+          el.textContent = cur.toLocaleString();
+        }, 25);
+        cio.unobserve(el);
+      }
+    });
+  }, {threshold:0.4});
+  counters.forEach(c=>cio.observe(c));
+
+  // faq accordion
+  function toggleFaq(q){
+    const item = q.parentElement;
+    const a = item.querySelector('.faq-a');
+    const wasOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(i=>{ i.classList.remove('open'); i.querySelector('.faq-a').style.maxHeight = null; });
+    if(!wasOpen){ item.classList.add('open'); a.style.maxHeight = a.scrollHeight + 'px'; }
+  }
+
+  // button ripple
+  function rippleClick(e){
+    const btn = e.currentTarget;
+    const circle = document.createElement('span');
+    const d = Math.max(btn.clientWidth, btn.clientHeight);
+    circle.style.width = circle.style.height = d + 'px';
+    circle.style.left = (e.clientX - btn.getBoundingClientRect().left - d/2) + 'px';
+    circle.style.top = (e.clientY - btn.getBoundingClientRect().top - d/2) + 'px';
+    circle.classList.add('ripple');
+    btn.appendChild(circle);
+    setTimeout(()=>circle.remove(), 650);
+  }
+</script>
+</body>
+</html>
